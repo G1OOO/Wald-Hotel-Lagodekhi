@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="rooms.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+<header class="navbar">
+  <div class="navbar-container">
+    <!-- BRAND LOGO (Left) -->
+    <a href="/" class="logo-box">
+      <span class="brand-title">WALD HOTEL</span>
+      <span class="brand-subtitle">Lagodekhi</span>
+    </a>
+
+    <!-- CUSTOM LANGUAGE SWITCHER DROPDOWN -->
+    <div class="language-switcher" id="languageSwitcher">
+        <span class="lang-code" id="currentLang">EN</span>
+      <span class="chevron-icon">▾</span>
+
+      <!-- DROPDOWN BAR -->
+      <div class="lang-dropdown" id="langDropdown">
+        <div class="lang-option active" data-value="en" data-code="EN">
+          <span class="flag">🇬🇧</span>
+          <span>English</span>
+        </div>
+        <div class="lang-option" data-value="ka" data-code="KA">
+          <span class="flag">🇬🇪</span>
+          <span>ქართული</span>
+        </div>
+        <div class="lang-option" data-value="ru" data-code="RU">
+          <span class="flag">🇷🇺</span>
+          <span>Русский</span>
+        </div>
+        <div class="lang-option" data-value="de" data-code="DE">
+          <span class="flag">🇩🇪</span>
+          <span>Deutsch</span>
+        </div>
+        <div class="lang-option" data-value="he" data-code="HE">
+          <span class="flag">🇮🇱</span>
+          <span>עברית</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+    <!-- HERO HEADER -->
+    <section class="hero-header">
+      <h1>Explore Rooms & Suites</h1>
+      <p>Find your perfect stay and reserve seamlessly.</p>
+    </section>
+
+    <main class="container">
+      <!-- ROOMS DISPLAY SECTION -->
+      <section class="rooms-section">
+        <h2>Available Accommodation</h2>
+        <div class="rooms-grid" id="roomsContainer">
+          <!-- Injected dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- RESERVATION FORM SECTION -->
+      <section class="booking-section">
+        <div class="card booking-card">
+          <h2>Reserve Your Room</h2>
+          <form id="reservationForm" novalidate>
+            <!-- Room & Stay Setup -->
+            <div class="form-group">
+              <label for="roomSelect">Select Room Type *</label>
+              <select id="roomSelect" required>
+                <option value="" disabled selected>Choose a room...</option>
+                <option value="Standard Double Room">
+                  Standard Double Room (1 Full Bed · 25 m²)
+                </option>
+                <option value="Superior Double Room">
+                  Superior Double Room (1 King Bed · 23 m²)
+                </option>
+                <option value="Superior Twin Room">
+                  Superior Twin Room (2 Twin Beds · 23 m²)
+                </option>
+                <option value="Junior Suite">
+                  Junior Suite (1 Full Bed · Spa Tub · 25 m²)
+                </option>
+                <option value="Superior Triple Room">
+                  Superior Triple Room (3 Twin Beds · 27 m²)
+                </option>
+                <option value="Superior Suite">
+                  Superior Suite (1 King + 2 Sofas · Spa Tub · 35 m²)
+                </option>
+                <option value="Deluxe Family Suite">
+                  Deluxe Family Suite (1 King + 2 Twins + 1 Sofa · 40 m²)
+                </option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="checkIn">Check-in Date *</label>
+                <input type="date" id="checkIn" required />
+              </div>
+              <div class="form-group">
+                <label for="checkOut">Check-out Date *</label>
+                <input type="date" id="checkOut" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="guestCount">Number of Guests *</label>
+              <input
+                type="number"
+                id="guestCount"
+                min="1"
+                max="10"
+                placeholder="e.g. 2"
+                required
+              />
+            </div>
+
+            <hr class="divider" />
+
+            <!-- Booking Option Toggle -->
+            <div class="form-group">
+              <label id="bookingForLabel">Who is this reservation for? *</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input
+                    type="radio"
+                    name="bookingFor"
+                    value="myself"
+                    checked
+                  />
+                  <span id="textMyself">Myself</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="bookingFor" value="someone_else" />
+                  <span id="textSomeoneElse">Someone else</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Guest Name Field (Conditional) -->
+            <div class="form-group hidden" id="otherGuestGroup">
+              <label for="guestName">Guest's Full Name *</label>
+              <input
+                type="text"
+                id="guestName"
+                placeholder="Enter full name of guest staying"
+              />
+            </div>
+
+            <!-- Contact Details -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Your Full Name *</label>
+                <input type="text" id="fullName" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" required />
+              </div>
+              <div class="form-group">
+                <label for="country">Country *</label>
+                <input
+                  type="text"
+                  id="country"
+                  placeholder="Country of residence"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Additional Requests -->
+            <div class="form-group">
+              <label for="requests">Additional Requests</label>
+              <textarea
+                id="requests"
+                rows="3"
+                placeholder="Early check-in, dietary preferences, extra towels, etc."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Complete Reservation
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- AMENITIES MODAL -->
+    <div class="modal" id="detailsModal">
+      <div class="modal-content">
+        <button class="close-modal" id="closeModal">&times;</button>
+        <h3 id="modalTitle">Room Name</h3>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="rooms.js"></script>
+  </body>
+</html>

@@ -1101,6 +1101,101 @@ footer {
   height: 17px;
   object-fit: cover;
 }
+
+/* ==========================================
+   RESPONSIVE AUTOMATED CAROUSEL
+   ========================================== */
+
+.carousel {
+  margin: 80px auto;
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  /* Optional: Soft edge fade for a polished look */
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 10%,
+    rgba(0, 0, 0, 1) 90%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 10%,
+    rgba(0, 0, 0, 1) 90%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.group {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 100%;
+  gap: 16px;
+  padding: 0 8px;
+  animation: spin 25s linear infinite;
+}
+
+/* Pause animation when user hovers */
+.carousel:hover .group {
+  animation-play-state: paused;
+}
+
+.group img {
+  /* Fluid width: scales dynamically between 180px and 420px depending on screen width */
+  width: clamp(180px, 26vw, 420px);
+  aspect-ratio: 16 / 10; /* Keeps exact proportions on every screen size */
+  height: auto;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ==========================================
+   MEDIA QUERIES (UPDATED WITH CAROUSEL)
+   ========================================== */
+
+@media (max-width: 992px) {
+  .carousel {
+    margin: 50px auto;
+  }
+
+  .group {
+    gap: 12px;
+  }
+
+  /* ... Your existing @media (max-width: 992px) styles ... */
+}
+
+@media (max-width: 576px) {
+  .carousel {
+    margin: 30px auto;
+  }
+
+  .group {
+    gap: 8px;
+    animation-duration: 18s; /* Slightly faster loop on small screens */
+  }
+
+  /* ... Your existing @media (max-width: 576px) styles ... */
+}
+
 @media (max-width: 992px) {
   .section-padding {
     padding: 70px 0;
